@@ -1,0 +1,51 @@
+---
+title: "BlueQuant Regime Lab"
+subtitle: "Observable market regimes with walk-forward validation"
+author: "Thayron Carlessi"
+format:
+  html:
+    toc: true
+    code-fold: true
+engine: julia
+---
+
+## Research question
+
+Can a transparent two-state market regime model describe weekly persistence without
+using future information?
+
+```{julia}
+using BlueQuantRegimeLab, CSV, DataFrames
+panel = CSV.read("../data/market_weekly.csv", DataFrame)
+analysis = analyze_panel(panel)
+```
+
+## Risk panel
+
+```{julia}
+analysis.metrics
+```
+
+## Markov transition matrix
+
+Rows represent the current state and columns the following state, ordered as
+`risk_on` and `defensive`.
+
+```{julia}
+analysis.transition.probabilities
+```
+
+## Out-of-sample discipline
+
+At each step, the transition matrix is estimated only with observations already
+available. The one-step forecast is compared with a persistence benchmark.
+
+```{julia}
+analysis.walk_forward
+```
+
+## Limitations
+
+The regimes are descriptive, not causal. FRED series have different publication
+times and revision policies. Forward-filled holiday observations are sampled on a
+weekly clock. Results are research outputs and not investment recommendations.

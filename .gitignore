@@ -1,0 +1,8 @@
+.DS_Store
+.vscode/
+.cache/
+reports/_freeze/
+reports/.quarto/
+reports/_site/
+*.cov
+*.mem

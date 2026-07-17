@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this research code, please cite it as below."
+authors:
+  - family-names: "Carlessi"
+    given-names: "Thayron"
+title: "BlueQuant Regime Lab"
+version: 0.1.0
+date-released: 2026-07-17
+license: MIT
+repository-code: "https://github.com/thayroncarlessi/bluequant-regime-lab"
